@@ -20,7 +20,7 @@ def simulate_metrics_synthesizer_based(products: pd.DataFrame, config: Dict) -> 
         DataFrame of synthetic metrics
     """
     try:
-        from sdv.metadata import SingleTableMetadata
+        from sdv.metadata import Metadata
         from sdv.single_table import GaussianCopulaSynthesizer
     except ImportError:
         raise ImportError(
@@ -39,15 +39,15 @@ def simulate_metrics_synthesizer_based(products: pd.DataFrame, config: Dict) -> 
     training_data = pd.read_csv(training_data_path)
 
     # Step 1: Create metadata and synthesizer
-    metadata = SingleTableMetadata()
-    metadata.detect_from_dataframe(training_data)
+    tables = {"metrics": training_data}
+    metadata = Metadata.detect_from_dataframes(tables)
     synthesizer = GaussianCopulaSynthesizer(metadata)
 
     # Step 2: Train the synthesizer
-    synthesizer.fit(training_data)
+    synthesizer.fit(tables)
 
     # Step 3: Generate synthetic data with seed (legacy API required by SDV internals)
     np.random.seed(seed)
-    synthetic_metrics = synthesizer.sample(num_rows=num_rows)
+    synthetic_metrics = synthesizer.sample(num_rows=num_rows)["metrics"]
 
     return synthetic_metrics

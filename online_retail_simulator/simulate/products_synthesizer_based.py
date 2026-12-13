@@ -19,7 +19,7 @@ def simulate_products_synthesizer_based(config: Dict) -> pd.DataFrame:
         DataFrame of synthetic products
     """
     try:
-        from sdv.metadata import SingleTableMetadata
+        from sdv.metadata import Metadata
         from sdv.single_table import GaussianCopulaSynthesizer
     except ImportError:
         raise ImportError(
@@ -38,15 +38,15 @@ def simulate_products_synthesizer_based(config: Dict) -> pd.DataFrame:
     training_data = pd.read_csv(training_data_path)
 
     # Step 1: Create metadata and synthesizer
-    metadata = SingleTableMetadata()
-    metadata.detect_from_dataframe(training_data)
+    tables = {"products": training_data}
+    metadata = Metadata.detect_from_dataframes(tables)
     synthesizer = GaussianCopulaSynthesizer(metadata)
 
     # Step 2: Train the synthesizer
-    synthesizer.fit(training_data)
+    synthesizer.fit(tables)
 
     # Step 3: Generate synthetic data with seed (legacy API required by SDV internals)
     np.random.seed(seed)
-    synthetic_data = synthesizer.sample(num_rows=num_rows)
+    synthetic_data = synthesizer.sample(num_rows=num_rows)["products"]
 
     return synthetic_data
