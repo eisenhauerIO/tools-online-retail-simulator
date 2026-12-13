@@ -27,7 +27,7 @@ dependencies = [
     "pandas>=1.3.0",
     "pyyaml",
     "requests",
-    "artifact-store @ git+https://github.com/eisenhauerIO/utils-artifact-store.git"
+    "artifact-store @ git+https://github.com/eisenhauerIO/tools-artifact-store.git"
 ]
 
 [project.optional-dependencies]
@@ -35,7 +35,7 @@ synthesizer = [
     "sdv>=2.2.0,<3"
 ]
 cloud = [
-    "artifact-store[cloud] @ git+https://github.com/eisenhauerIO/utils-artifact-store.git@b389fc5c3e558659626408996d9c896daed00b68",
+    "artifact-store[cloud] @ git+https://github.com/eisenhauerIO/tools-artifact-store.git@b389fc5c3e558659626408996d9c896daed00b68",
 ]
 dev = [
     "pytest>=7.0",
@@ -82,7 +82,7 @@ dependencies = [
     "requests",
     "pytest>=7.0",
     "ruff>=0.8.0",
-    "artifact-store @ git+https://github.com/eisenhauerIO/utils-artifact-store.git"
+    "artifact-store @ git+https://github.com/eisenhauerIO/tools-artifact-store.git"
 ]
 
 [tool.hatch.envs.docs]
